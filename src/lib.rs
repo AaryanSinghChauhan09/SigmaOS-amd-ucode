@@ -1,7 +1,7 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: GPL-3.0-or-later
 // SigmaOS-amd-ucode - AMD CPU Microcode Updates component
 // amd-ucode-style early microcode loading for AMD processors,
-// inspired by Arch's amd-ucode package.
+// SigmaOS-native component's amd-ucode package.
 
 use std::collections::HashMap;
 use std::fmt;
