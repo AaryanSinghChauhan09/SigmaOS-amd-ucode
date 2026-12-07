@@ -31,13 +31,21 @@ impl CpuId {
         let base_model = ((eax >> 4) & 0xF) as u8;
         let ext_family = ((eax >> 20) & 0xFF) as u8;
         let ext_model = ((eax >> 16) & 0xF) as u8;
-        let family = if base_family == 0xF { base_family + ext_family } else { base_family };
+        let family = if base_family == 0xF {
+            base_family + ext_family
+        } else {
+            base_family
+        };
         let model = if base_family == 0xF || base_family == 0x6 {
             (ext_model << 4) | base_model
         } else {
             base_model
         };
-        Self { family, model, stepping: (eax & 0xF) as u8 }
+        Self {
+            family,
+            model,
+            stepping: (eax & 0xF) as u8,
+        }
     }
 
     /// Human-readable CPU name guess
@@ -94,8 +102,8 @@ impl MicrocodeUpdate {
 
     /// Whether this update is newer than current
     pub fn is_newer(&self, current: &MicrocodeInfo) -> bool {
-        self.patch_level > current.patch_level ||
-        (self.patch_level == current.patch_level && self.date > current.date)
+        self.patch_level > current.patch_level
+            || (self.patch_level == current.patch_level && self.date > current.date)
     }
 }
 
@@ -120,8 +128,8 @@ impl UcodeManager {
         Self {
             updates: Mutex::new(Vec::new()),
             current: Mutex::new(HashMap::new()),
-            early_load: Mutex::new(true),  // recommended
-            late_load: Mutex::new(true),   // fallback
+            early_load: Mutex::new(true), // recommended
+            late_load: Mutex::new(true),  // fallback
         }
     }
 
@@ -137,12 +145,15 @@ impl UcodeManager {
 
     /// Set current microcode level
     pub fn set_current(&self, signature: u32, patch_level: u32, date: u32) {
-        self.current.lock().unwrap().insert(signature, MicrocodeInfo {
-            patch_level,
-            date,
-            cpu_signature: signature,
-            is_latest: false,
-        });
+        self.current.lock().unwrap().insert(
+            signature,
+            MicrocodeInfo {
+                patch_level,
+                date,
+                cpu_signature: signature,
+                is_latest: false,
+            },
+        );
     }
 
     /// Find best update for a CPU
@@ -150,7 +161,8 @@ impl UcodeManager {
         let signature = cpu_signature(cpu);
         let current = self.current_ucode(signature);
         let updates = self.updates.lock().unwrap();
-        updates.iter()
+        updates
+            .iter()
             .filter(|u| u.applies_to(cpu))
             .filter(|u| current.as_ref().map(|c| u.is_newer(c)).unwrap_or(true))
             .max_by_key(|u| (u.patch_level, u.date))
@@ -164,7 +176,10 @@ impl UcodeManager {
 
     /// Get all updates for a CPU
     pub fn updates_for_cpu(&self, cpu: &CpuId) -> Vec<MicrocodeUpdate> {
-        self.updates.lock().unwrap().iter()
+        self.updates
+            .lock()
+            .unwrap()
+            .iter()
             .filter(|u| u.applies_to(cpu))
             .cloned()
             .collect()
@@ -209,7 +224,9 @@ impl UcodeManager {
 }
 
 impl Default for UcodeManager {
-    fn default() -> Self { Self::new() }
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 /// Compute CPU signature from family/model/stepping
@@ -247,11 +264,19 @@ mod tests {
     use super::*;
 
     fn zen3_cpu() -> CpuId {
-        CpuId { family: 0x17, model: 0x21, stepping: 0x2 } // Zen 3 (Vermeer)
+        CpuId {
+            family: 0x17,
+            model: 0x21,
+            stepping: 0x2,
+        } // Zen 3 (Vermeer)
     }
 
     fn zen4_cpu() -> CpuId {
-        CpuId { family: 0x19, model: 0x11, stepping: 0x0 } // Zen 4
+        CpuId {
+            family: 0x19,
+            model: 0x11,
+            stepping: 0x0,
+        } // Zen 4
     }
 
     fn make_update(signature: u32, patch: u32, date: u32) -> MicrocodeUpdate {
@@ -278,7 +303,11 @@ mod tests {
         assert!(zen3_cpu().needs_ucode());
         assert!(zen4_cpu().needs_ucode());
         // Very old CPU (family < 0x10) doesn't need it
-        let old = CpuId { family: 0x05, model: 0x04, stepping: 0x0 };
+        let old = CpuId {
+            family: 0x05,
+            model: 0x04,
+            stepping: 0x0,
+        };
         assert!(!old.needs_ucode());
     }
 
@@ -299,7 +328,11 @@ mod tests {
         // Add newer update
         mgr.add_update(make_update(sig, 0x01000001, 20210101));
         // Add for different CPU
-        mgr.add_update(make_update(cpu_signature(&zen4_cpu()), 0x02000000, 20220101));
+        mgr.add_update(make_update(
+            cpu_signature(&zen4_cpu()),
+            0x02000000,
+            20220101,
+        ));
 
         let best = mgr.best_update(&cpu).unwrap();
         assert_eq!(best.patch_level, 0x01000001); // newest for this CPU
@@ -352,14 +385,20 @@ mod tests {
             is_latest: false,
         };
         let newer = MicrocodeUpdate {
-            cpu_signature: 0, patch_level: 101, date: 20200101,
-            data: vec![], late_load: false,
+            cpu_signature: 0,
+            patch_level: 101,
+            date: 20200101,
+            data: vec![],
+            late_load: false,
         };
         assert!(newer.is_newer(&current));
 
         let same = MicrocodeUpdate {
-            cpu_signature: 0, patch_level: 100, date: 20200101,
-            data: vec![], late_load: false,
+            cpu_signature: 0,
+            patch_level: 100,
+            date: 20200101,
+            data: vec![],
+            late_load: false,
         };
         assert!(!same.is_newer(&current));
     }
