@@ -142,7 +142,10 @@ impl UcodeManager {
 
     /// Add a microcode update
     pub fn add_update(&self, update: MicrocodeUpdate) {
-        self.updates.lock().unwrap().push(update);
+        self.updates
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .push(update);
     }
 
     /// Parse an AMD microcode container image and register every patch it
@@ -165,27 +168,34 @@ impl UcodeManager {
 
     /// Get current microcode for a CPU signature
     pub fn current_ucode(&self, signature: u32) -> Option<MicrocodeInfo> {
-        self.current.lock().unwrap().get(&signature).cloned()
+        self.current
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .get(&signature)
+            .cloned()
     }
 
     /// Set current microcode level
     pub fn set_current(&self, signature: u32, patch_level: u32, date: u32) {
-        self.current.lock().unwrap().insert(
-            signature,
-            MicrocodeInfo {
-                patch_level,
-                date,
-                cpu_signature: signature,
-                is_latest: false,
-            },
-        );
+        self.current
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .insert(
+                signature,
+                MicrocodeInfo {
+                    patch_level,
+                    date,
+                    cpu_signature: signature,
+                    is_latest: false,
+                },
+            );
     }
 
     /// Find best update for a CPU
     pub fn best_update(&self, cpu: &CpuId) -> Option<MicrocodeUpdate> {
         let signature = cpu_signature(cpu);
         let current = self.current_ucode(signature);
-        let updates = self.updates.lock().unwrap();
+        let updates = self.updates.lock().unwrap_or_else(|e| e.into_inner());
         updates
             .iter()
             .filter(|u| u.applies_to(cpu))
@@ -212,20 +222,20 @@ impl UcodeManager {
 
     /// Enable/disable early loading
     pub fn set_early_load(&self, enabled: bool) {
-        *self.early_load.lock().unwrap() = enabled;
+        *self.early_load.lock().unwrap_or_else(|e| e.into_inner()) = enabled;
     }
 
     pub fn early_load_enabled(&self) -> bool {
-        *self.early_load.lock().unwrap()
+        *self.early_load.lock().unwrap_or_else(|e| e.into_inner())
     }
 
     /// Enable/disable late loading
     pub fn set_late_load(&self, enabled: bool) {
-        *self.late_load.lock().unwrap() = enabled;
+        *self.late_load.lock().unwrap_or_else(|e| e.into_inner()) = enabled;
     }
 
     pub fn late_load_enabled(&self) -> bool {
-        *self.late_load.lock().unwrap()
+        *self.late_load.lock().unwrap_or_else(|e| e.into_inner())
     }
 
     /// Generate initramfs microcode inclusion recommendation
@@ -239,12 +249,15 @@ impl UcodeManager {
 
     /// List all available updates
     pub fn list_updates(&self) -> Vec<MicrocodeUpdate> {
-        self.updates.lock().unwrap().clone()
+        self.updates
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .clone()
     }
 
     /// Count updates
     pub fn update_count(&self) -> usize {
-        self.updates.lock().unwrap().len()
+        self.updates.lock().unwrap_or_else(|e| e.into_inner()).len()
     }
 }
 
