@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! amd-ucode — AMD CPU microcode container tool.
 //!
 //! Commands:

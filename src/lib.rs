@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SigmaOS-amd-ucode - AMD CPU Microcode Updates component
 // amd-ucode-style early microcode loading for AMD processors,
