@@ -1,6 +1,6 @@
 ---
 name: sigmaos-amd-ucode-maintenance
-description: Maintain SigmaOS-amd-ucode (system): SigmaOS SigmaOS-amd-ucode component
+description: "Maintain SigmaOS-amd-ucode (system): SigmaOS SigmaOS-amd-ucode component"
 ---
 
 # SigmaOS-amd-ucode Maintenance & Parity Skill
