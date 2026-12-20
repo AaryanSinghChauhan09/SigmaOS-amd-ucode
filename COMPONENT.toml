@@ -3,7 +3,7 @@ name = "SigmaOS-amd-ucode"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "SigmaOS SigmaOS-amd-ucode component"
+description = "amd-ucode — AMD CPU microcode container tool"
 upstream = []
 
 [contract]
