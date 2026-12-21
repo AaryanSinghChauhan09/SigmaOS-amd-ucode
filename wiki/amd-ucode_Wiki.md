@@ -4,7 +4,7 @@ amd-ucode — AMD CPU microcode container tool
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `amd-ucode`, `sigmaos-amd-ucode`
 - **Maturity:** Implemented
 - **Language:** rust
 
