@@ -1,6 +1,6 @@
 # SigmaOS-amd-ucode Component Wiki
 
-SigmaOS SigmaOS-amd-ucode component
+amd-ucode — AMD CPU microcode container tool
 
 ## Component contract
 
