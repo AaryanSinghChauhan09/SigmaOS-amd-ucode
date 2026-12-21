@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS SigmaOS-amd-ucode component
+- **Description:** amd-ucode — AMD CPU microcode container tool
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-amd-ucode` · Version `0.1.0` · Kind `component` · Category `Components`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
