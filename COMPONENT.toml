@@ -7,7 +7,7 @@ description = "amd-ucode — AMD CPU microcode container tool"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["amd-ucode", "sigmaos-amd-ucode"]
 depends_on = []
 
 [maturity]
