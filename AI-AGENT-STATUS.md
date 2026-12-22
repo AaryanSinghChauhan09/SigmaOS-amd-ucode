@@ -20,7 +20,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
-- **Provides:** `amd-ucode`, `sigmaos-amd-ucode`
+- **Provides:** amd-ucode, sigmaos-amd-ucode
 - **Depends on:** —
 
 ## What's next
