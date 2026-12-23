@@ -1,6 +1,6 @@
 # SigmaOS-amd-ucode
 
-- **Description:** amd-ucode — AMD CPU microcode container tool
+- **Description:** AMD CPU microcode container tool
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~849 non-empty LOC
 - **Tests:** `tests/` present

@@ -1,10 +1,10 @@
 # SigmaOS-amd-ucode
 
-amd-ucode — AMD CPU microcode container tool.
+AMD CPU microcode container tool.
 
 ## Overview
 
-`SigmaOS-amd-ucode` — amd-ucode — AMD CPU microcode container tool. It follows the fleet-wide
+`SigmaOS-amd-ucode` — AMD CPU microcode container tool. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
