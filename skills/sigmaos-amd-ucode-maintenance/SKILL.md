@@ -20,7 +20,7 @@ Use this skill whenever modifying `SigmaOS-amd-ucode` code, tests, manifests, or
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
 | **Tier** | Tier 2 |
-| **Provides** | "component" |
+| **Provides** | "amd-ucode", "sigmaos-amd-ucode" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
